@@ -1,0 +1,159 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User Form</title>
+</head>
+<body>
+<h1 th:if="${user.id == null}">Create User</h1>
+<h1 th:if="${user.id != null}">Edit User</h1>
+<form th:action="${user.id == null} ? @{/users} : @{/users/update/{id}(id=${user.id})}" 
+th:object="${user}" method="post">
+    <label>Name: <input type="text" th:field="*{name}"/></label><br/>
+    <label>Email: <input type="email" th:field="*{email}"/></label><br/>
+    <label></label>
+    <button type="submit">Save</button>
+</form>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Form</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background-color: #f8f9fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .form-container {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      width: 350px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      outline: none;
+      margin-top: 5px;
+    }
+
+    input:focus {
+      border-color: #007bff;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h1 id="form-title">Create User</h1>
+    <form id="userForm">
+      <input type="hidden" id="userId">
+
+      <label>Name:
+        <input type="text" id="name" required>
+      </label>
+
+      <label>Email:
+        <input type="email" id="email" required>
+      </label>
+
+      <button type="submit">Save</button>
+    </form>
+  </div>
+
+  <script>
+    // Simulate fetching existing user data (for edit mode)
+    // Set `user` to null for Create Mode or to an object for Edit Mode
+    let user = null;
+    // Example for edit mode:
+    // let user = { id: 101, name: "Harish Kumar", email: "harish@gmail.com" };
+
+    const formTitle = document.getElementById("form-title");
+    const userIdField = document.getElementById("userId");
+    const nameField = document.getElementById("name");
+    const emailField = document.getElementById("email");
+    const form = document.getElementById("userForm");
+
+    // Initialize form based on user data
+    if (user) {
+      formTitle.textContent = "Edit User";
+      userIdField.value = user.id;
+      nameField.value = user.name;
+      emailField.value = user.email;
+    } else {
+      formTitle.textContent = "Create User";
+    }
+
+    // Form submit handler
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const userData = {
+        id: userIdField.value || null,
+        name: nameField.value.trim(),
+        email: emailField.value.trim()
+      };
+
+      if (userData.id) {
+        console.log("Updating user:", userData);
+        alert("User updated successfully!");
+      } else {
+        console.log("Creating user:", userData);
+        alert("User created successfully!");
+      }
+
+      // You can integrate fetch() here for backend API call
+      // Example:
+      /*
+      fetch(userData.id ? `/users/update/${userData.id}` : '/users', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(userData)
+      })
+      */
+    });
+  </script>
+
+</body>
+</html>
